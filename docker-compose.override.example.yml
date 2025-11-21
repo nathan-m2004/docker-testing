@@ -1,0 +1,58 @@
+services:
+    frontend:
+        image: frontend:1.0
+        build:
+            context: ./frontend
+            dockerfile: Dockerfile
+        # 1. Define where the command runs
+        working_dir: /frontend
+        env_file:
+            - .env
+        volumes:
+            - ./frontend/:/frontend
+            - /frontend/node_modules
+            - /frontend/.nuxt
+            - /frontend/.env
+            - /frontend/.output
+            - /frontend/dist
+            - /frontend/.git
+            - /frontend/npm-debug.log
+        ports:
+            - "3000:3000"
+            - "24678:24678"
+
+    backend:
+        image: backend:1.0
+        build:
+            context: ./backend
+            dockerfile: Dockerfile
+        user: "node"
+        working_dir: /backend
+        env_file:
+            - .env
+        volumes:
+            - ./backend/:/backend
+            - /backend/node_modules
+            - /backend/.env
+            - /backend/.output
+            - /backend/dist
+            - /backend/.git
+            - /backend/npm-debug.log
+        ports:
+            - "${BACKEND_PORT}:${BACKEND_PORT}"
+        depends_on:
+            - mongo
+
+    mongo:
+        image: mongo
+        restart: always
+        env_file:
+            - .env
+        volumes:
+            - database-v:/data/db
+        ports:
+            - "27017:27017"
+
+volumes:
+    database-v:
+        name: "database-v"

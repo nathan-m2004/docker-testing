@@ -1,0 +1,41 @@
+{
+    "compilerOptions": {
+        /* * Project Configuration: Where to find files and where to put the output
+         */
+        "outDir": "./dist",
+        "rootDir": "./",
+        "composite": false,
+        "declaration": false,
+        "declarationMap": false,
+        "sourceMap": false,
+
+        /* * Compiler Target & Module Settings
+         */
+        "target": "ES2022" /* Specify ECMAScript target version */,
+        "module": "NodeNext" /* Specify module code generation for modern Node.js */,
+        "moduleResolution": "NodeNext" /* Resolve modules using modern Node.js rules */,
+        "esModuleInterop": true /* Allow default imports from modules with no default export */,
+        "typeRoots": ["./node_modules/@types"] /* Specify list of folders for type definitions */,
+        "resolveJsonModule": true /* Include modules imported via .json files */,
+
+        /* * Strictness & Type Checking
+         */
+        "strict": true /* Enable all strict type-checking options (recommended) */,
+        "skipLibCheck": true /* Skip type checking of declaration files */,
+        "forceConsistentCasingInFileNames": true /* Ensure imports match file system casing */,
+        "noImplicitAny": true /* Raise error on expressions and declarations with an implied 'any' type */,
+        "noImplicitReturns": true /* Ensure all code paths in a function return a value */,
+        "noUnusedLocals": true /* Report errors on unused local variables */,
+        "noUnusedParameters": false /* Report errors on unused parameters */,
+
+        /* * Output Formatting
+         */
+        "newLine": "lf",
+        "preserveConstEnums": true,
+        "removeComments": true,
+        "allowJs": false,
+        "checkJs": false
+    },
+    "include": ["**/*.ts", "index.ts"],
+    "exclude": ["node_modules", "dist"]
+}

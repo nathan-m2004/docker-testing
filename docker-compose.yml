@@ -1,0 +1,42 @@
+services:
+    frontend:
+        image: prod-frontend:1.0
+        restart: always
+        build:
+            context: ./frontend
+            dockerfile: Dockerfile
+            target: production
+        # 1. Define where the command runs
+        working_dir: /frontend
+        env_file:
+            - ${ENV_FILE:-.env}
+        ports:
+            - "3000:3000"
+
+    backend:
+        image: prod-backend:1.0
+        restart: always
+        build:
+            context: ./backend
+            dockerfile: Dockerfile
+            target: production
+        user: "node"
+        working_dir: /backend
+        env_file:
+            - ${ENV_FILE:-.env}
+        ports:
+            - "${BACKEND_PORT}:${BACKEND_PORT}"
+        depends_on:
+            - mongo
+
+    mongo:
+        image: mongo:8.2.1
+        restart: always
+        env_file:
+            - ${ENV_FILE:-.env}
+        volumes:
+            - prod-database-v:/data/db
+
+volumes:
+    prod-database-v:
+        name: "prod-database-v"
