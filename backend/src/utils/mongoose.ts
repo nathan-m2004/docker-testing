@@ -13,7 +13,7 @@ if (!cached) {
 class MongooseInstance {
     uri: string;
     constructor() {
-        this.uri = `mongodb://${process.env.MONGO_INITDB_ROOT_USERNAME}:${process.env.MONGO_INITDB_ROOT_PASSWORD}@${process.env.MONGO_CONTAINER_NAME}:${process.env.MONGO_PORT}/${process.env.MONGO_DB_NAME}?authSource=admin`;
+        this.uri = `mongodb://${process.env.MONGO_USER}:${process.env.MONGO_PASSWORD}@${process.env.MONGO_HOST}:${process.env.MONGO_PORT}/${process.env.MONGO_DB_NAME}`;
     }
     async connect(): Promise<Mongoose> {
         // 1. CHECK: If state is 1 (Connected), return immediately.
